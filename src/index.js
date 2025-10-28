@@ -1,10 +1,13 @@
 import fetch from 'node-fetch';
+import dotenv from 'dotenv';
+dotenv.config();
 
-const WHATSAPP_API_URL = 'https://graph.facebook.com/v22.0/343053458894062/messages';
+
+const WHATSAPP_API_URL = process.env.WHATSAPP_API_URL;
 // Use an environment variable for the token. Never commit long-lived tokens to source.
-const WHATSAPP_API_TOKEN = "EAAgnmiikb6MBP2VednvRKcZCj9b5V9Lb5VhacgFvgk2cpsnrQPLypv8kGZBWIv0CUTxAQYZAsGpSyxa9rvJ64ft2UFUuxy9rN39AFB3IOX3U5AyzoWNeURlnWXiHC3yaU3GZAYwqkGl2F8WWnZBuLHhGDACivTuIQC9f71k4n6pby7qpqufVyPQYnmZAjMnwSOKSOrwaMClwG85CNBXG1TFiAROSyQ724y3iDX";
+const WHATSAPP_API_TOKEN = process.env.WHATSAPP_API_TOKEN;
 //process.env.WHATSAPP_API_TOKEN;
-const MAIN_MENU_DELAY_MS = 3000;
+const MAIN_MENU_DELAY_MS = process.env.MAIN_MENU_DELAY_MS;
 
 if (!WHATSAPP_API_TOKEN) {
   console.error('\nERROR: WHATSAPP_API_TOKEN is not set.\n' +
@@ -20,7 +23,7 @@ const mainMenuMessage = {
     type: 'list',
     header: {
       type: 'text',
-      text: 'XYZ Bank Services'
+      text: `${process.env.COMPANY_NAME} Services`
     },
     body: {
       text: 'Please select from the following options:'
@@ -152,7 +155,7 @@ export default async function handler(req, res) {
       if (!user?.isRegistered && message.type === 'text' && message.text.body.toLowerCase() !== 'hi') {
         await sendWhatsAppMessage(from, {
           text: { 
-            body: 'Please start by saying "Hi" to register for XYZ Bank WhatsApp Banking.' 
+            body: `Please start by saying "Hi" to register for ${process.env.COMPANY_NAME} WhatsApp Banking.` 
           }
         });
         return res.status(200).send('EVENT_RECEIVED');
@@ -162,7 +165,7 @@ export default async function handler(req, res) {
         if (!user?.isRegistered) {
           await sendWhatsAppMessage(from, {
             text: { 
-              body: 'Welcome to XYZ Bank WhatsApp Banking! Please verify your mobile number. Type your registered mobile number (10 digits) to proceed.' 
+              body: `Welcome to ${process.env.COMPANY_NAME} WhatsApp Banking! Please verify your mobile number. Type your registered mobile number (10 digits) to proceed.` 
             }
           });
         } else {
@@ -590,7 +593,7 @@ export default async function handler(req, res) {
         
         if (userExists) {
           await sendWhatsAppMessage(from, {
-            text: { body: 'Mobile number verified successfully! Welcome to XYZ Bank WhatsApp Banking.' }
+            text: { body: `Mobile number verified successfully! Welcome to ${process.env.COMPANY_NAME} WhatsApp Banking.` }
           });
           await sendWhatsAppMessage(from, mainMenuMessage);
         } else {
