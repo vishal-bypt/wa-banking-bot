@@ -1,0 +1,23 @@
+{
+  "name": "wa-bot-new",
+  "version": "1.0.0",
+  "description": "WhatsApp Banking Bot",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "wa": "node src/wa-client.js"
+  },
+  "dependencies": {
+    "@hapi/boom": "^10.0.1",
+    "@whiskeysockets/baileys": "^6.5.0",
+    "express": "^5.1.0",
+    "node-fetch": "^3.3.2",
+    "pino": "^8.16.0",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  }
+}
