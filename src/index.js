@@ -717,7 +717,7 @@ export default async function handler(req, res) {
     const token = req.query['hub.verify_token'];
     const challenge = req.query['hub.challenge'];
 
-    if (mode && token === "wp_bot_123") {  // process.env.WHATSAPP_VERIFY_TOKEN
+    if (mode && token === process.env.WHATSAPP_VERIFY_TOKEN) {  // process.env.WHATSAPP_VERIFY_TOKEN
       return res.status(200).send(challenge);
     } else {
       return res.status(403).send('Forbidden');
