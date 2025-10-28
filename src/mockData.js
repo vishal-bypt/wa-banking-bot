@@ -37,6 +37,64 @@ const users = [
                 status: 'Active',
                 expiryDate: '09/25',
                 replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
+            }
+        ],
+        pendingRequests: {
+            chequeBook: null,
+            statement: null
+        }
+    },
+    {
+        phoneNumber: '9898495514',
+        name: 'Ramesh Patel',
+        accountNumber: '5001',
+        balance: 750000,
+        isRegistered: true,
+        accounts: [
+            { accountNumber: '5001', type: 'Savings', balance: 750000 },
+            { accountNumber: '5001-2', type: 'Current', balance: 120000 },
+            { accountNumber: '5001-3', type: 'Fixed Deposit', balance: 200000 }
+        ],
+        registeredPayees: [
+            { name: 'Priya Patel', accountNumber: '3002', bankName: 'XYZ Bank' },
+            { name: 'Amit Shah', accountNumber: '3003', bankName: 'XYZ Bank' },
+            { name: 'Meera Desai', accountNumber: '3004', bankName: 'ABC Bank' }
+        ],
+        transactions: [
+            { date: '2023-10-25', description: 'Shopping Mall', amount: -2500 },
+            { date: '2023-10-24', description: 'Business Credit', amount: 15000 },
+            { date: '2023-10-23', description: 'Online Transfer', amount: -3000 },
+            { date: '2023-10-22', description: 'Restaurant Payment', amount: -1200 },
+            { date: '2023-10-21', description: 'FD Interest Credit', amount: 850 }
+        ],
+        cards: [
+            { 
+                cardNumber: '5555xxxx6789', 
+                type: 'Credit', 
+                status: 'Active',
+                expiryDate: '06/26',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5678', 
+                type: 'Debit', 
+                status: 'Active',
+                expiryDate: '09/25',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
             }
         ],
         pendingRequests: {
@@ -80,6 +138,13 @@ const users = [
                 status: 'Active',
                 expiryDate: '11/25',
                 replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
             }
         ],
         pendingRequests: {
@@ -115,6 +180,13 @@ const users = [
                 status: 'Active',
                 expiryDate: '12/25',
                 replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
             }
         ],
         pendingRequests: {
@@ -149,6 +221,13 @@ const users = [
                 status: 'Blocked',
                 expiryDate: '03/26',
                 replacementStatus: 'Processing'
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
             }
         ],
         pendingRequests: {
@@ -161,22 +240,46 @@ const users = [
         name: 'Pinal Patel',
         accountNumber: '1003',
         balance: 15000,
+        isRegistered: true,
         accounts: [
-            { accountNumber: '1002', type: 'Savings', balance: 35000 },
-            { accountNumber: '3002', type: 'Savings', balance: 25000 }
+            { accountNumber: '2001', type: 'Savings', balance: 75000 },
+            { accountNumber: '2001-2', type: 'Current', balance: 120000 },
+            { accountNumber: '2001-3', type: 'Fixed Deposit', balance: 200000 }
         ],
         registeredPayees: [
-            { name: 'Mike Johnson', accountNumber: '1003', bankName: 'XYZ Bank' }
+            { name: 'Priya Patel', accountNumber: '3002', bankName: 'XYZ Bank' },
+            { name: 'Amit Shah', accountNumber: '3003', bankName: 'XYZ Bank' },
+            { name: 'Meera Desai', accountNumber: '3004', bankName: 'ABC Bank' }
         ],
         transactions: [
-            { date: '2023-10-25', description: 'Grocery', amount: -2000 },
-            { date: '2023-10-24', description: 'ATM Deposit', amount: 3000 },
-            { date: '2023-10-23', description: 'Mobile Recharge', amount: -500 },
-            { date: '2023-10-22', description: 'Transfer Out', amount: -700 },
-            { date: '2023-10-21', description: 'Dividend Credit', amount: 200 }
+            { date: '2023-10-25', description: 'Shopping Mall', amount: -2500 },
+            { date: '2023-10-24', description: 'Business Credit', amount: 15000 },
+            { date: '2023-10-23', description: 'Online Transfer', amount: -3000 },
+            { date: '2023-10-22', description: 'Restaurant Payment', amount: -1200 },
+            { date: '2023-10-21', description: 'FD Interest Credit', amount: 850 }
         ],
         cards: [
-            { cardNumber: '9999xxxx8888', type: 'Debit', status: 'Active' }
+            { 
+                cardNumber: '5555xxxx6789', 
+                type: 'Credit', 
+                status: 'Active',
+                expiryDate: '06/26',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5678', 
+                type: 'Debit', 
+                status: 'Active',
+                expiryDate: '09/25',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
+            }
         ],
         pendingRequests: {
             chequeBook: null,
@@ -201,7 +304,14 @@ const users = [
             { name: 'Bob Wilson', accountNumber: '3001', bankName: 'XYZ Bank' }
         ],
         cards: [
-            { cardNumber: '1111xxxx2222', type: 'Debit', status: 'Active' }
+            { cardNumber: '1111xxxx2222', type: 'Debit', status: 'Active' },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
+            }
         ],
         pendingRequests: {
             chequeBook: null,
@@ -214,19 +324,46 @@ const users = [
         isRegistered: true,
         accountNumber: '1005',
         balance: 45000,
-        transactions: [
-            { date: '2023-10-25', description: 'Investment', amount: -1000 },
-            { date: '2023-10-24', description: 'Bonus Credit', amount: 5000 },
-            { date: '2023-10-23', description: 'Shopping Mall', amount: -500 },
-            { date: '2023-10-22', description: 'Insurance Premium', amount: -800 },
-            { date: '2023-10-21', description: 'Interest Credit', amount: 275 }
-        ],
-        cards: [
-            { cardNumber: '1111xxxx2222', type: 'Debit', status: 'Active' }
+        isRegistered: true,
+        accounts: [
+            { accountNumber: '2001', type: 'Savings', balance: 75000 },
+            { accountNumber: '2001-2', type: 'Current', balance: 120000 },
+            { accountNumber: '2001-3', type: 'Fixed Deposit', balance: 200000 }
         ],
         registeredPayees: [
-            { name: 'Alice Smith', accountNumber: '2001', bankName: 'XYZ Bank' },
-            { name: 'Bob Wilson', accountNumber: '3001', bankName: 'XYZ Bank' }
+            { name: 'Priya Patel', accountNumber: '3002', bankName: 'XYZ Bank' },
+            { name: 'Amit Shah', accountNumber: '3003', bankName: 'XYZ Bank' },
+            { name: 'Meera Desai', accountNumber: '3004', bankName: 'ABC Bank' }
+        ],
+        transactions: [
+            { date: '2023-10-25', description: 'Shopping Mall', amount: -2500 },
+            { date: '2023-10-24', description: 'Business Credit', amount: 15000 },
+            { date: '2023-10-23', description: 'Online Transfer', amount: -3000 },
+            { date: '2023-10-22', description: 'Restaurant Payment', amount: -1200 },
+            { date: '2023-10-21', description: 'FD Interest Credit', amount: 850 }
+        ],
+        cards: [
+            { 
+                cardNumber: '5555xxxx6789', 
+                type: 'Credit', 
+                status: 'Active',
+                expiryDate: '06/26',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5678', 
+                type: 'Debit', 
+                status: 'Active',
+                expiryDate: '09/25',
+                replacementStatus: null
+            },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
+            }
         ],
         pendingRequests: {
             chequeBook: null,
@@ -247,7 +384,14 @@ const users = [
             { date: '2023-10-21', description: 'Interest Credit', amount: 750 }
         ],
         cards: [
-            { cardNumber: '1111xxxx2222', type: 'Debit', status: 'Active' }
+            { cardNumber: '1111xxxx2222', type: 'Debit', status: 'Active' },
+            { 
+                cardNumber: '4444xxxx5668', 
+                type: 'Debit', 
+                status: 'Blocked',
+                expiryDate: '09/25',
+                replacementStatus: null
+            }
         ],
         registeredPayees: [
             { name: 'Alice Smith', accountNumber: '2001', bankName: 'XYZ Bank' },

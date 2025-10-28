@@ -165,7 +165,7 @@ export default async function handler(req, res) {
         if (!user?.isRegistered) {
           await sendWhatsAppMessage(from, {
             text: { 
-              body: `Welcome to ${process.env.COMPANY_NAME} WhatsApp Banking! Please verify your mobile number. Type your registered mobile number (10 digits) to proceed.` 
+              body: `Welcome to ${process.env.COMPANY_NAME} WhatsApp Banking! Our records indicate that this mobile number is not registered for our WhatsApp banking services. Please contact our Customer Support team for assistance.\n\n📞 Customer Support: ${process.env.CUSTOMER_SUPPORT_NUMBER || "1800-123-4567"}`
             }
           });
         } else {
@@ -239,6 +239,38 @@ export default async function handler(req, res) {
             // Return to main menu after blocking card
             await new Promise(resolve => setTimeout(resolve, MAIN_MENU_DELAY_MS));
             await sendWhatsAppMessage(from, mainMenuMessage);
+            break;
+
+          case 'unblock_card':
+            // Show list of blocked cards to the user
+            const blockedCards = user.cards.filter(c => c.status === 'Blocked');
+            if (!blockedCards.length) {
+              await sendWhatsAppMessage(from, {
+                text: { body: 'You do not have any blocked cards to unblock.' }
+              });
+              await new Promise(resolve => setTimeout(resolve, MAIN_MENU_DELAY_MS));
+              await sendWhatsAppMessage(from, mainMenuMessage);
+            } else {
+              await sendWhatsAppMessage(from, {
+                type: 'interactive',
+                interactive: {
+                  type: 'list',
+                  header: { type: 'text', text: 'Unblock Card' },
+                  body: { text: 'Select the card you want to unblock:' },
+                  action: {
+                    button: 'Select Card',
+                    sections: [{
+                      title: 'Blocked Cards',
+                      rows: blockedCards.map(card => ({
+                        id: `unblock_card_${card.cardNumber}`,
+                        title: `${card.type} • **** ${card.cardNumber.slice(-4)}`,
+                        description: `Expiry: ${card.expiryDate} | Status: ${card.status}`
+                      }))
+                    }]
+                  }
+                }
+              });
+            }
             break;
 
           case 'new_card':
@@ -511,6 +543,43 @@ export default async function handler(req, res) {
                       `💸 Enter amount in format: "transfer amount $XXXX"`
               }
             });
+            break;
+
+          // Handle unblock card selection from the unblock_card list
+          case (interactionId.match(/^unblock_card_[A-Za-z0-9-]+/) || {}).input:
+            const cardNumToUnblock = interactionId.replace('unblock_card_', '');
+            const cardToUnblock = user.cards.find(c => c.cardNumber === cardNumToUnblock);
+
+            if (!cardToUnblock) {
+              await sendWhatsAppMessage(from, {
+                text: { body: '⚠️ Selected card not found. Please try again.' }
+              });
+              await new Promise(resolve => setTimeout(resolve, MAIN_MENU_DELAY_MS));
+              await sendWhatsAppMessage(from, mainMenuMessage);
+              break;
+            }
+
+            if (cardToUnblock.status !== 'Blocked') {
+              await sendWhatsAppMessage(from, {
+                text: { body: `The selected card (**** ${cardToUnblock.cardNumber.slice(-4)}) is not blocked.` }
+              });
+              await new Promise(resolve => setTimeout(resolve, MAIN_MENU_DELAY_MS));
+              await sendWhatsAppMessage(from, mainMenuMessage);
+              break;
+            }
+
+            // Unblock the card in our mock data
+            cardToUnblock.status = 'Blocked';
+            // Optionally clear any flags related to blocking
+            if (cardToUnblock.blockReason) delete cardToUnblock.blockReason;
+
+            await sendWhatsAppMessage(from, {
+              text: { body: `✅ Your card ending ${cardToUnblock.cardNumber.slice(-4)} has been unblocked and is now active.` }
+            });
+
+            // Return to main menu
+            await new Promise(resolve => setTimeout(resolve, MAIN_MENU_DELAY_MS));
+            await sendWhatsAppMessage(from, mainMenuMessage);
             break;
 
           case 'cheque_request':
